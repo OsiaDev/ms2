@@ -1,0 +1,20 @@
+######
+# Configuracion Kubernetes Config
+######
+
+spring:
+  config:
+    import: "kubernetes:"
+  cloud:
+    kubernetes:
+      reload:
+        enabled: false
+        monitoring-config-maps: true
+      config:
+        enabled: true
+        sources:
+          - name: ms-prd-cdto-aviso-cobro-bdg-1.0
+          - name: bbdd
+          - name: osb
+          - name: rest
+          - name: context-shared
